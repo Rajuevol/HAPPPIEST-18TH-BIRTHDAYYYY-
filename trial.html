@@ -1,0 +1,545 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 18th Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+IT+Moderna:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffe6f2,#ffffff);
+text-align:center;
+overflow-x:hidden;
+}
+
+/* screens */
+
+.screen{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+/* gift */
+
+.gift-box{
+font-size:120px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.gift-box:hover{
+transform:scale(1.1);
+}
+
+.gift-box.open{
+transform:scale(1.2) rotate(10deg);
+}
+
+/* button */
+
+button{
+padding:12px 20px;
+font-size:16px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:8px;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* cake */
+
+.cake{
+font-size:130px;
+cursor:pointer;
+position:relative;
+transition:0.5s;
+}
+
+.cake.blow{
+transform:scale(0.9);
+filter:brightness(0.7);
+}
+
+/* smoke */
+
+.smoke{
+position:absolute;
+top:-40px;
+left:50%;
+transform:translateX(-50%);
+font-size:24px;
+opacity:0.7;
+animation:rise 2s forwards;
+}
+
+@keyframes rise{
+0%{transform:translateX(-50%) translateY(0);opacity:0.7;}
+100%{transform:translateX(-50%) translateY(-120px);opacity:0;}
+}
+
+/* envelopes */
+
+.envelope-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+margin-top:30px;
+}
+
+.envelope{
+width:220px;
+background:#fff8f0;
+border:2px solid #e0d6c3;
+border-radius:8px;
+cursor:pointer;
+display:flex;
+flex-direction:column;
+align-items:center;
+transition:0.4s;
+opacity:0;
+animation:drop 1s forwards;
+}
+
+.envelope:nth-child(1){animation-delay:0.2s;}
+.envelope:nth-child(2){animation-delay:0.4s;}
+.envelope:nth-child(3){animation-delay:0.6s;}
+.envelope:nth-child(4){animation-delay:0.8s;}
+
+@keyframes drop{
+0%{transform:translateY(-200px);opacity:0;}
+100%{transform:translateY(0);opacity:1;}
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.flap{
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:60px solid #fff1e6;
+margin-top:5px;
+transition:0.6s;
+transform-origin:top;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.envelope span{
+font-weight:bold;
+color:#b52b3a;
+margin:10px 0;
+}
+
+/* letter popup */
+
+.letter-content{
+width:500px;
+max-width:90%;
+max-height:75vh;
+overflow-y:auto;
+background:#fffbe6;
+padding:25px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-80%) scale(0.6);
+opacity:0;
+transition:0.5s;
+z-index:50;
+text-align:left;
+}
+
+.letter-content.active{
+transform:translate(-50%,-50%) scale(1);
+opacity:1;
+}
+
+.letter-content h3{
+font-family:'Dancing Script',cursive;
+color:#b52b3a;
+font-size:28px;
+}
+
+.friend-name{
+font-size:14px;
+color:#777;
+margin-bottom:10px;
+}
+
+.letter-content p{
+font-family:'Allura',cursive;
+font-size:18px;
+line-height:1.7;
+}
+
+.letter-content img{
+width:100%;
+border-radius:8px;
+margin-top:10px;
+}
+
+.letter-content button{
+margin-top:15px;
+}
+
+/* floating hearts */
+
+.float{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 8s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+font-size:25px;
+left:50%;
+top:50%;
+}
+
+/* final */
+
+#final{
+display:none;
+font-family:'Playwrite IT Moderna',sans-serif;
+color:#ff2e63;
+font-size:40px;
+}
+
+/* memories */
+
+#memories{
+display:none;
+}
+
+.memory-container{
+width:300px;
+height:350px;
+overflow:hidden;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.memory-container img{
+width:100%;
+height:100%;
+object-fit:cover;
+animation:fadeIn 1.5s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.9);}
+to{opacity:1;transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- gift -->
+
+<div class="screen" id="giftScreen">
+
+<h1>I Got Something For You 😁🎁</h1>
+
+<div class="gift-box" onclick="openGift()">🎁</div>
+
+<p>Tap the gift to open it</p>
+
+</div>
+
+<!-- intro -->
+
+<div class="screen" id="introScreen" style="display:none">
+
+<h1>A Small Surprise For Youu  💖</h1>
+
+<p>From someone who cares about you a lot...</p>
+
+<button onclick="startSurprise()">Start Your Surprise ✨</button>
+
+</div>
+
+<!-- cake -->
+
+<div class="screen" id="cakeScreen" style="display:none">
+
+<h1>Happiest 18th Birthdayyy 🎂</h1>
+
+<div class="cake" id="cake" onclick="blowCandles()">🎂</div>
+
+<p>Tap the cake to blow candles</p>
+
+</div>
+
+<!-- envelopes -->
+
+<div class="screen" id="envelopeScreen" style="display:none">
+
+<h1>Letters for you 💌</h1>
+
+<div class="envelope-grid">
+
+<div class="envelope" onclick="openLetter(1)">
+<div class="flap"></div>
+<span>Letter 1</span>
+</div>
+
+<div class="envelope" onclick="openLetter(2)">
+<div class="flap"></div>
+<span>Letter 2</span>
+</div>
+
+<div class="envelope" onclick="openLetter(3)">
+<div class="flap"></div>
+<span>Letter 3</span>
+</div>
+
+<div class="envelope" onclick="openLetter(4)">
+<div class="flap"></div>
+<span>Letter 4</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="letter-content" id="letterPop"></div>
+
+<!-- final -->
+
+<div class="screen" id="final">
+
+<h1>YOU ARE MY BEST FRIENDD ❤️</h1>
+
+<h2>Happy 18th Birthday 🎉</h2>
+
+</div>
+
+<!-- memories -->
+
+<div class="screen" id="memories">
+
+<h1>Our Memories 📸</h1>
+
+<div class="memory-container">
+
+<img id="memoryImg">
+
+</div>
+
+<p>Every moment with you is speciall 💖</p>
+
+</div>
+
+<script>
+
+const lettersData={
+1:{name:"Friend 1",title:"My Childhood Bestie 💖",text:`Write a long emotional message here (20–30 lines).`,img:"friend1.jpg"},
+2:{name:"Friend 2",title:"Our Memories 🌸",text:`Write message here.`,img:"friend2.jpg"},
+3:{name:"Friend 3",title:"Thank You 💕",text:`Write message here.`,img:"friend3.jpg"},
+4:{name:"Friend 4",title:"Forever Friends ✨",text:`Write message here.`,img:"friend4.jpg"}
+};
+
+const memories=["WhatsApp Image 2026-03-12 at 11.09.19.jpeg","WhatsApp Image 2026-03-12 at 11.09.18 (2).jpeg","WhatsApp Image 2026-03-12 at 11.09.17 (2).jpeg","WhatsApp Image 2026-03-12 at 11.09.16.jpeg","WhatsApp Image 2026-03-12 at 11.09.20.jpeg"];
+
+/* floating hearts */
+
+setInterval(()=>{
+let el=document.createElement('div');
+el.className='float';
+el.innerHTML=Math.random()>0.5?'💗':'💋';
+el.style.left=Math.random()*100+'%';
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),8000);
+},500);
+
+/* confetti */
+
+function confetti(){
+for(let i=0;i<25;i++){
+let c=document.createElement('div');
+c.className='confetti';
+c.innerHTML='🎉';
+let x=(Math.random()-0.5)*500;
+let y=(Math.random()-0.5)*500;
+document.body.appendChild(c);
+c.animate([{transform:'translate(0,0)'},{transform:`translate(${x}px,${y}px)`}],{duration:1200});
+setTimeout(()=>c.remove(),1200);
+}
+}
+
+/* gift */
+
+function openGift(){
+
+document.querySelector(".gift-box").classList.add("open");
+
+confetti();
+
+setTimeout(()=>{
+document.getElementById("giftScreen").style.display="none";
+document.getElementById("introScreen").style.display="flex";
+},1200);
+
+}
+
+/* intro */
+
+function startSurprise(){
+document.getElementById("introScreen").style.display="none";
+document.getElementById("cakeScreen").style.display="flex";
+}
+
+/* cake */
+
+function blowCandles(){
+
+const cake=document.getElementById('cake');
+
+cake.classList.add('blow');
+
+for(let i=0;i<8;i++){
+
+const smoke=document.createElement('div');
+
+smoke.className='smoke';
+
+smoke.innerHTML='💨';
+
+smoke.style.animationDelay=(i*0.2)+'s';
+
+cake.appendChild(smoke);
+
+setTimeout(()=>smoke.remove(),2000);
+
+}
+
+confetti();
+
+setTimeout(()=>{
+
+document.getElementById('cakeScreen').style.display='none';
+
+document.getElementById('envelopeScreen').style.display='flex';
+
+},1800);
+
+}
+
+/* letters */
+
+let openedLetters=new Set();
+
+function openLetter(num){
+
+const envelope=document.querySelectorAll('.envelope')[num-1];
+
+envelope.classList.add('open');
+
+const letter=lettersData[num];
+
+const letterDiv=document.getElementById('letterPop');
+
+setTimeout(()=>{
+
+letterDiv.innerHTML=`
+<h3>${letter.title}</h3>
+<div class="friend-name">From: ${letter.name}</div>
+<p>${letter.text}</p>
+<img src="${letter.img}">
+<button onclick="closeLetter()">Back</button>
+`;
+
+letterDiv.classList.add('active');
+
+confetti();
+
+},400);
+
+openedLetters.add(num);
+
+if(openedLetters.size===4){
+
+setTimeout(()=>{
+
+document.getElementById('envelopeScreen').style.display='none';
+
+document.getElementById('final').style.display='flex';
+
+for(let i=0;i<30;i++) confetti();
+
+setTimeout(startMemories,5000);
+
+},1200);
+
+}
+
+}
+
+function closeLetter(){
+document.getElementById('letterPop').classList.remove('active');
+}
+
+/* memories */
+
+function startMemories(){
+
+document.getElementById('final').style.display='none';
+
+document.getElementById('memories').style.display='flex';
+
+let i=0;
+
+const img=document.getElementById('memoryImg');
+
+img.src=memories[i];
+
+setInterval(()=>{
+i++;
+if(i>=memories.length) i=0;
+img.src=memories[i];
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
+```
